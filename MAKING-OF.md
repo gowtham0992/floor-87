@@ -1,13 +1,3 @@
-# Floor 87
+Build FLOOR 87, a one-minute first-person heist in a city whose towers fold around the player. The target is an entire office floor. Begin with a leap through a high-rise window, enter the archive, detach the floor and steer it into a receiving bay across the skyline.
 
-Selected prompts from the build, with unrelated chat omitted
-
-“well think of inception. thats your cue”
-
-“we should go through building this that. building will bend this that”
-
-“Fix all imperfections. Make it as if DNEG created this game”
-
-How it came together
-
-We made an original first-person heist. You steal an entire office floor, steer it between towers, and see your opening jump from the other side of the glass. The game records your own movement for that last shot. A fixed-step simulation and vertex shaders share a deforming path. The city, breakable windows, traffic, office interiors and controls run in the browser. We used Three.js, generated reference images, Tripo, Blender and OpenAI Sound. We iterated on camera movement, visibility, timing and the replay with repeated playtests. The repository includes the art prompts and tests.
+Let the timing of a red telephone call determine which bay opens. Animate bending architecture, breaking glass, furniture shifting under acceleration and traffic far below. Keep the destination readable through the deformation. Record the opening jump and replay the player's actual movement from the opposite side of the window at the end. Use Three.js with keyboard, pointer and touch controls, plus a guided run.

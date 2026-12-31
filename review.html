@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><title>Floor 87 • shot review</title>
+<style>*{box-sizing:border-box}body{background:#101317;color:white;margin:0;font:14px Arial}canvas{width:100%;height:calc(100vh - 65px)}footer{display:flex;gap:16px;padding:9px}button{background:#253442;color:white;padding:7px 18px;border:0;cursor:pointer}input{flex:1}</style>
+<canvas id="scene"></canvas><canvas id="sheet" width="1280" height="720" style="position:absolute;top:0;left:0;pointer-events:none" hidden></canvas><footer><button id="shots">Heist</button><button id="tall">Tall</button><button id="intro">Cover</button><button id="go">Play</button><input type="range" min="0" max="59" step=".05" value="2" id="time"><button id="back">− 1</button><button id="next">+ 1</button><span id="notice">Loading</span></footer>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import {stage} from './src/render.mjs'
+import {fresh,step,run,pilot} from './src/route.mjs'
+const $=n=>document.getElementById(n),g=await stage($('scene')),slider=$('time')
+let s,auto=false,last=0
+function show(time,menu=false){
+ s=fresh();while(s.t<time&&!s.done){pilot(s);run(s,step,0)}
+ g.draw(s,{menu,quiet:location.search.includes('quiet')});$('notice').textContent=s.t.toFixed(2)+' s · '+s.d.toFixed(1)+' m';slider.value=time
+}
+$('intro').onclick=()=>{auto=false;show(0,true)}
+slider.oninput=()=>{auto=false;show(+slider.value)}
+$('back').onclick=()=>{auto=false;show(Math.max(0,+slider.value-1))}
+$('next').onclick=()=>{auto=false;show(Math.min(59,+slider.value+1))}
+$('go').onclick=()=>{auto=!auto;last=0}
+g.renderer.setAnimationLoop(t=>{if(auto){show(+slider.value+(last?(t-last)*.001:0));last=t}})
+const board=$('sheet')
+function single(){
+ board.hidden=true
+ $('scene').style.cssText=''
+}
+for(const id of ['intro','go','back','next','time'])$(id).addEventListener('pointerdown',single)
+function montage(tall,query=''){
+ auto=false
+ const canvas=$('scene')
+ canvas.style.width=tall?'360px':'768px';canvas.style.height=tall?'756px':'432px'
+ board.hidden=false
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const c=board.getContext('2d')
+  const times=query.includes('echo')?[.3,.75,1,1.2,1.38,1.55,1.68,1.89,56.69,57,57.43,57.64,57.88,58.06,58.28,58.55]:query.includes('road')?Array.from({length:16},(_,i)=>40+i*.51):tall?[25.8,27.6,29.2,31,32.7,33.8,34.8,35.9]:[24.33,24.98,25.86,27.16,27.88,28.41,29.28,30.45,31.94,32.25,33.18,33.9,34.75,35.64,36.66,37.3]
+  const w=tall?160:320,h=tall?338:180
+  board.height=tall?338:720
+  times.forEach((a,i)=>{
+    show(a)
+    const x=tall?i*w:i%4*w,y=tall?0:(i/4|0)*h
+    c.drawImage(canvas,x,y,w,h)
+    c.fillStyle='white';c.font='12px monospace';c.fillText(String(a),x+3,y+13)
+  })
+  $('notice').textContent='Review complete'
+ }))
+}
+$('shots').onclick=()=>montage(false)
+$('tall').onclick=()=>montage(true)
+const qs=new URLSearchParams(location.search)
+if(qs.has('qa')){
+ const canvas=$('scene'),log=[]
+ const panel=document.createElement('pre');document.body.prepend(panel)
+ canvas.style.cssText='width:768px;height:432px'
+ const times=[.18,1.2,1.93,3,7,13,22,25.8,27.61,28.4,30,33,36.17,40,44.55,55.4,57.8,58.56]
+ const frame=()=>new Promise(ok=>requestAnimationFrame(ok))
+ g.renderer.setAnimationLoop(null)
+ for(let i=0;i<3;i++){
+   const v=i?await stage(canvas):g
+   if(i===2)canvas.style.cssText='width:390px;height:730px'
+   await frame();await frame()
+   const d=fresh(),perf=[],info=v.renderer.info
+   let high=0,draws=0
+   for(let round=0;round<2;round++){
+     Object.assign(d,fresh())
+     for(const t of times){
+       while(d.t<t&&!d.done){pilot(d);run(d,step,0)}
+       const a=performance.now()
+       v.draw(d,{quiet:i===2})
+       const gl=v.renderer.getContext()
+       gl.finish()
+       if(gl.getError()!==gl.NO_ERROR)throw Error('WebGL error')
+       if(round)perf.push(performance.now()-a)
+       high=Math.max(high,info.render.triangles)
+       draws=Math.max(draws,info.render.calls)
+       await frame()
+     }
+   }
+   const before={...info.memory}
+   v.destroy()
+   log.push(JSON.stringify({index:i,high,draws,before,after:{...info.memory},median:Math.round(perf.sort((a,b)=>a-b)[9]*10)/10}))
+   panel.textContent=log.join(' / ')
+ }
+ $('notice').textContent='QA complete'
+}else if(qs.has('at')){
+ $('scene').style.height='100vh';document.querySelector('footer').style.display='none'
+ requestAnimationFrame(()=>requestAnimationFrame(()=>show(+qs.get('at'))))
+}else if(location.search)montage(location.search.includes('tall'),location.search)
+else show(2.35)
+</script>

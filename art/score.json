@@ -1,0 +1,33 @@
+{
+  "seconds": 55,
+  "caption": {
+    "description": "A wholly original instrumental hybrid orchestral heist score. Hyperreal close-up mechanical watch escapement ticks, low pizzicato double bass, muted bass trombones, detuned bass synth, sharp dissonant bowed steel glissandi and breathless repeating spiccato string pulses in irregular 7/8. Tempo 134 bpm. An almost impossible feat high above a modern city, unsettling, immense scale, urgent adrenaline. Huge pristine stereo range, real acoustic transient details. No vocals, no speech, no recognizable theme."
+  },
+  "sections": [
+    {
+      "start": 0,
+      "end": 5,
+      "description": "An extremely taut close ticking with low resonant thud and an unnerving rising scrape of twisting steel, immediate tension."
+    },
+    {
+      "start": 5,
+      "end": 25,
+      "description": "Strings accelerate into propulsive asymmetrical ostinati, raw tom hits, distorted low brass stabs and gritty electronic pulses."
+    },
+    {
+      "start": 25,
+      "end": 29,
+      "description": "Drop suddenly to the ticking clock and one sustained sliding high string harmonic."
+    },
+    {
+      "start": 29,
+      "end": 50,
+      "description": "Huge devastatingly fast dramatic escape with thundering acoustic drums, powerful low strings, threatening pulsing bass and wide stereo scrapes."
+    },
+    {
+      "start": 50,
+      "end": 55,
+      "description": "Final seismic hit with strings cutting off abruptly, ticking alone decaying to silence."
+    }
+  ]
+}

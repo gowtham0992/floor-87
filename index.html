@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1114">
+<meta name="description" content="Steal an entire floor. Bend a city around six impossible turns, dodge laser grids and steer a flying office into another tower.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Floor 87">
+<meta property="og:description" content="Steal an entire floor. Bend a city around six impossible turns, dodge laser grids and steer a flying office into another tower.">
+<meta property="og:image" content="https://gowtham0992.github.io/floor-87/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<title>FLOOR 87 — Dream heist</title>
+
+<link rel="stylesheet" href="./src/game.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body data-state="load">
+<canvas id="city" aria-label="A first-person run through folding towers"></canvas>
+<div class="mask"></div>
+<header><button id="brand" aria-label="Title screen"><svg width="40" height="31" viewBox="0 0 40 31" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M1 29 13 2H38L26 29ZM8 29 20 2M15 29 27 2M22 29 34 2"/></svg><span>F87</span></button>
+<div class="row"><button id="sound" aria-pressed="true">Audio <i>On</i></button><button id="comfort" aria-pressed="false">Motion <i>Full</i></button><button id="pause" aria-label="Pause">Ⅱ</button></div></header>
+<div id="loading"><span>FLOOR 87</span><p>Building the dream</p><noscript>Enable JavaScript and WebGL 2 to play.</noscript></div>
+<section id="menu">
+<div class="tag"><b></b> A dream heist</div>
+<h1>FLOOR <em>87</em></h1>
+<p>Break into the tower. Steal the entire 87th floor.<br>Get out before the city wakes.</p>
+<div class="actions"><button id="start" class="primary">Enter dream <span>↗</span></button><button id="demo">▶ &nbsp; Watch run</button></div>
+<button id="guide">How to play</button>
+</section>
+<div id="ruler"><span id="degrees">90°</span> <i></i> <span>Drag to bend</span></div>
+<section id="run"><div id="job"></div><div id="count"></div><div id="cross">+</div><div id="action"></div><div id="hint"></div><div id="life"><i></i><i></i><i></i></div><div id="meter"></div><div id="progress"></div></section>
+<div id="touch"><button id="left" aria-label="Move left">←</button><button id="bend">Bend</button><button id="right" aria-label="Move right">→</button></div>
+<div id="dialog" hidden><article><div class="tag" id="tag"></div><h2 id="heading"></h2><p id="explain"></p><div class="actions"><button id="again" class="primary">Retry</button><button id="back">Main menu</button></div></article></div>
+<footer>01 &nbsp; / &nbsp; The extraction <span>Headphones recommended</span></footer>
+<aside id="perf" hidden></aside>
+<script type="module" src="./src/main.mjs"></script></body></html>
